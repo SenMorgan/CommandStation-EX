@@ -15,12 +15,12 @@
 
 #if __has_include ( "config.h")
   #include "config.h"
-#else
+#else 
   #warning config.h not found.
-#endif
+#endif 
 #ifndef MOTOR_SHIELD_TYPE
   #warning MOTOR_SHIELD_TYPE not found. Building with no motor shield
-  #define MOTOR_SHIELD_TYPE NO_SHIELD
+  #define MOTOR_SHIELD_TYPE NO_SHIELD 
 #endif
 
 /*
@@ -97,7 +97,7 @@ void setup()
   delay(STARTUP_DELAY);
 #endif
 
-// Initialise HAL layer before reading EEprom or setting up MotorDrivers
+// Initialise HAL layer before reading EEprom or setting up MotorDrivers 
   IODevice::begin();
 
   // As the setup of a motor shield may require a read of the current sense input from the ADC,
@@ -130,7 +130,7 @@ void setup()
 #if ETHERNET_ON
   EthernetInterface::setup();
 #endif // ETHERNET_ON
-
+  
   // Responsibility 3: Start the DCC engine.
   DCC::begin();
 
@@ -191,15 +191,15 @@ void loop()
   // Responsibility 1: Handle DCC background processes
   //                   (loco reminders and power checks)
   DCC::loop();
-
+ 
   // Responsibility 2: handle any incoming commands on USB connection
   SerialManager::loop();
-
+ 
   // Responsibility 3: Optionally handle any incoming WiFi traffic
 #ifndef ARDUINO_ARCH_ESP32
 #if WIFI_ON
   WifiInterface::loop();
-
+ 
 #endif //WIFI_ON
 #else  //ARDUINO_ARCH_ESP32
 #if WIFI_ON
