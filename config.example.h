@@ -131,7 +131,7 @@ The configuration file for DCC-EX Command Station
 //
 // OTA_AUTO_INIT: Set this to true if you want OTA updates to be initialized
 // automatically upon startup. If set to false, OTA updates will remain
-// unavailable until the "<C OTA 1>" command is executed.
+// unavailable until the "<D OTA ON>" command is executed.
 // Please note that this feature requires the use of ARDUINO_ARCH_ESP32 as your board.
 #define OTA_AUTO_INIT false
 //
