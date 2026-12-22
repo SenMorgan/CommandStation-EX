@@ -73,6 +73,12 @@ ALIAS(R_EDGE, 164)  // Right side - edge
 ALIAS(R_WALL, 165)  // Right side - wall
 ALIAS(L_WALL, 178)  // Left side - wall
 ALIAS(L_EDGE, 179)  // Left side - edge
+// Report the sensors to clients (JMRI, Home Assistant) as <Q id> / <q id>, id = pin number.
+// Pull-ups stay on: EXRAIL enables them anyway for every pin used in AT/ATTIMEOUT/IF.
+JMRI_SENSOR(R_EDGE)
+JMRI_SENSOR(R_WALL)
+JMRI_SENSOR(L_WALL)
+JMRI_SENSOR(L_EDGE)
 
 // ########### SIGNALS ###########
 SIGNAL(100, 101, 102)
